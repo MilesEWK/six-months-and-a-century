@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Six Months and a Century</title>
+  <meta name="description" content="An interactive map comparing how colonial atrocities in three African cases were documented, suppressed, and acknowledged.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#map-section">Skip to map</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <h1 id="page-title">Six Months and a Century</h1>
+      <p class="title-note">The name compares two waits. The Nuremberg trial opened six months after Germany surrendered in May 1945. Belgium and Germany waited more than a century to formally acknowledge the atrocities in the Congo and Namibia, and Britain waited 53 years for Kenya.</p>
+      <p class="subtitle">Research question: <span id="research-question"></span></p>
+      <p class="framing" id="framing"></p>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Map + legend; the country panel opens beside it -->
+    <section id="map-section" class="wrap section" aria-labelledby="map-heading">
+      <h2 id="map-heading">Map of the three cases</h2>
+      <p class="hint">Select a shaded country (click, or Tab to it and press Enter) to open its record.</p>
+
+      <div class="map-layout" id="map-layout">
+        <div class="map-col">
+          <div class="map-frame">
+            <svg id="map" role="group" aria-label="Map of Africa. Three countries can be selected: Democratic Republic of the Congo, Kenya, Namibia."></svg>
+            <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+            <p class="map-status" id="map-status" role="status"></p>
+          </div>
+
+          <ul class="legend" id="legend" aria-label="Legend: furthest accountability stage reached"></ul>
+          <p class="caption">Modern borders shown. Historical territories (Congo Free State, Kenya Colony, German South West Africa) roughly but not exactly match them.</p>
+        </div>
+
+        <aside class="panel" id="panel" role="dialog" aria-labelledby="panel-title" hidden>
+          <div class="panel-inner" id="panel-inner" tabindex="-1">
+            <button type="button" class="panel-close" id="panel-close" aria-label="Close record" title="Close (Esc)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+            <div id="panel-content"></div>
+          </div>
+        </aside>
+        <div class="panel-empty" id="panel-empty">
+          <p>No record open. Select the Congo, Kenya, or Namibia on the map to read its case record here.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4a. The Gap: end of atrocities to first formal acknowledgment (rendered from data/cases.json "gap") -->
+    <section id="gap" class="wrap section" aria-labelledby="gap-heading">
+      <h2 id="gap-heading">The Gap</h2>
+      <p class="gap-subtitle" id="gap-subtitle"></p>
+      <p class="gap-framing" id="gap-framing"></p>
+      <div class="gap-chart" id="gap-chart"></div>
+      <div class="visually-hidden"><table id="gap-table"></table></div>
+    </section>
+
+    <!-- 4. Comparison panel -->
+    <section id="comparison" class="wrap section" aria-labelledby="comparison-heading">
+      <h2 id="comparison-heading">Comparison: records, trials, recognition</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="comparison-heading">
+        <table class="compare-table" id="compare-table"></table>
+      </div>
+      <div class="compare-foot">
+        <p class="compare-note"><span class="compare-src-k">Note: </span>This table compares how each atrocity was recorded, tried, and recognized — not the scale of suffering. The Holocaust is the reference case: its wait is counted to the first trial, the colonial cases to the first formal acknowledgment by the responsible government (see the note on measurement in the Introduction).</p>
+        <p class="compare-source" id="compare-source"></p>
+      </div>
+    </section>
+
+    <!-- 5. Essay sections. Replace the comment + "Essay coming soon" note inside each .essay-body with your own text. -->
+    <!-- On the main page the essays are replaced by this section; its button opens the essays page (#essays). -->
+    <section id="essays-teaser" class="wrap section essays-teaser" aria-labelledby="essays-teaser-h">
+      <h2 id="essays-teaser-h">The essays</h2>
+      <p class="teaser-lede">The map and timeline show when each case was answered. The essays explain why it took so long, and who decided what the record would say.</p>
+      <ul class="teaser-list" id="teaser-list"></ul>
+      <a class="teaser-btn" href="#essays">Read the essays <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <!-- Button to the visual page (#the-wait) -->
+    <section id="visual-teaser" class="wrap section essays-teaser visual-teaser" aria-labelledby="visual-teaser-h">
+      <h2 id="visual-teaser-h">See the wait</h2>
+      <p class="teaser-lede">All four cases on one timeline, from the end of each atrocity to its first formal acknowledgment. Nuremberg took six months.</p>
+      <a class="teaser-btn" href="#the-wait">View the visual <span aria-hidden="true">&rarr;</span></a>
+    </section>
+
+    <!-- The visual page (#the-wait): one figure with all four cases, built by js/main.js from data.gap and data.cases -->
+    <section id="the-wait" class="fig-page" aria-labelledby="fig-h">
+      <div class="fig-wrap">
+        <a class="back-link" href="#visual-teaser"><span aria-hidden="true">&larr;</span> Back to the map</a>
+        <p class="fig-kicker">Figure 1</p>
+        <h2 id="fig-h" class="fig-h">Who held the record, and how long the answer took</h2>
+        <p class="fig-lede">Each bar runs from the end of an atrocity to the first formal acknowledgment by the government responsible. The markers show when records were made, when they were destroyed or hidden, and when the wrong was acknowledged.</p>
+
+        <figure class="fig-card" id="fig-card">
+          <div class="fig-top">
+            <div class="fig-year-box">
+              <p class="fig-year-label">Year</p>
+              <p class="fig-year" id="fig-year" aria-hidden="true"></p>
+            </div>
+            <div class="fig-caption" aria-hidden="true">
+              <p class="fig-cap-layer is-on" id="fig-cap-a"></p>
+              <p class="fig-cap-layer" id="fig-cap-b"></p>
+            </div>
+            <p class="visually-hidden" id="fig-live" aria-live="polite"></p>
+          </div>
+          <div class="fig-stage" id="fig-stage">
+            <div class="fig-chart" id="fig-chart"></div>
+            <div class="fig-cite" id="fig-cite" aria-hidden="true"></div>
+          </div>
+          <div class="fig-bar">
+            <div class="fig-transport" role="group" aria-label="Playback">
+              <button type="button" class="fig-ctl fig-ctl-main" id="fig-play" data-mode="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9l8-4.5z"/></svg><span class="fig-ctl-label">Play</span></button>
+              <button type="button" class="fig-ctl" id="fig-prev" aria-label="Previous event" title="Previous event (←)"><span aria-hidden="true">&larr;</span></button>
+              <button type="button" class="fig-ctl" id="fig-next" aria-label="Next event" title="Next event (→)"><span aria-hidden="true">&rarr;</span></button>
+            </div>
+            <label class="fig-scrub"><span class="visually-hidden">Year on the timeline</span><input type="range" id="fig-range" step="0.01"></label>
+            <button type="button" class="fig-ctl fig-ctl-text" id="fig-all" aria-pressed="false">Show all</button>
+            <ul class="fig-legend" aria-label="Key">
+              <li><span class="lg-bar" aria-hidden="true"></span>Years waiting</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Record made</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="currentColor"/></svg>Record destroyed or hidden</li>
+              <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#8C2D19" stroke-width="2"/><path d="M8 2.5A5.5 5.5 0 0 0 8 13.5Z" fill="#8C2D19"/></svg>Trial or acknowledgment</li>
+            </ul>
+          </div>
+          <figcaption class="fig-foot">
+            <p class="fig-cap"><span class="fig-cap-num">Figure 1.</span> Bars run from the end of each atrocity to the first formal acknowledgment by the government responsible (for the Holocaust, the opening of the first trial; see the note on measurement in the Introduction). Markers are placed at their recorded date; where several fall close together they are fanned above and below the bar, with a hairline to the true date. Events dated only by decade or range are not plotted, except Operation Legacy, placed at 1961. Hover over or select any marker or bar for its citation; use &larr; and &rarr; to step through events.</p>
+            <p class="fig-sources"><span class="fig-sources-k">Sources:</span> <em>Primary documents</em>: Roger Casement, report on the Upper Congo, Cd.&nbsp;1933 (1904); <cite>Report on the Natives of South-West Africa and Their Treatment by Germany</cite>, Cd.&nbsp;9146 (1918); Konrad Adenauer, statement to the Bundestag (September 27, 1951); Anthony Cary, <cite>Report on Release of the Colonial Administration Files</cite> (FCO, 2011); FCO&nbsp;141 &ldquo;migrated archives,&rdquo; The National Archives, Kew; William Hague, statement to Parliament on the Mau Mau claims (June 6, 2013). <em>Reference works</em>: United States Holocaust Memorial Museum, <cite>Holocaust Encyclopedia</cite> (accessed December 2026); Adam Hochschild, <cite>King Leopold&rsquo;s Ghost</cite> (1998); Klaus Dierks, <cite>Chronology of Namibian History</cite> (accessed December 2026); <cite>Encyclopaedia Britannica</cite> (accessed December 2026). <em>Reporting</em>: NPR (June 30, 2020; May 28, 2021), PBS NewsHour (May 28, 2021), Al Jazeera (May 28, 2021; June 8, 2022), <cite>Mail &amp; Guardian</cite> (February 4, 2021, and undated articles accessed December 2026). The citation for every marker appears in its card and in the event log below. Compiled by the author.</p>
+          </figcaption>
+        </figure>
+
+        <p class="fig-end" id="fig-end">Six months. And a century.</p>
+
+        <div class="fig-table-wrap">
+          <table class="fig-table" id="fig-table">
+            <caption><span class="fig-table-num">Table 1.</span> From the end of each atrocity to the first formal acknowledgment</caption>
+            <thead><tr><th scope="col">Case</th><th scope="col">Responsible state</th><th scope="col">Atrocity ended</th><th scope="col">First acknowledgment</th><th scope="col" class="num">Wait</th></tr></thead>
+            <tbody id="fig-table-body"></tbody>
+          </table>
+        </div>
+
+        <section class="fig-log-wrap" aria-labelledby="fig-log-h">
+          <h3 id="fig-log-h" class="fig-log-h">The record, year by year</h3>
+          <div class="fig-filters" id="fig-filters">
+            <div class="flt-row" role="group" aria-labelledby="flt-case-k"><span class="flt-k" id="flt-case-k">Case</span><div class="flt-btns" id="flt-case"></div></div>
+            <div class="flt-row" role="group" aria-labelledby="flt-type-k"><span class="flt-k" id="flt-type-k">Type</span><div class="flt-btns" id="flt-type"></div></div>
+            <p class="flt-count" id="fig-log-count" aria-live="polite"></p>
+          </div>
+          <ol class="fig-log" id="fig-log"></ol>
+          <p class="flt-empty" id="fig-log-empty" hidden>No events match both filters. <button type="button" class="flt-reset" id="flt-reset">Show all events</button></p>
+        </section>
+      </div>
+    </section>
+
+    <section id="essay" class="wrap section essay" aria-labelledby="essay-heading">
+      <div class="essays-top">
+        <a class="back-link" href="#essays-teaser"><span aria-hidden="true">&larr;</span> Back to the map</a>
+        <p class="essays-eyebrow">Six Months and a Century</p>
+        <h2 id="essay-heading">Essays</h2>
+      </div>
+
+      <article class="essay-section" id="essay-introduction" aria-labelledby="essay-introduction-h">
+        <h3 id="essay-introduction-h">Introduction</h3>
+        <div class="essay-body">
+          <blockquote class="epigraph">
+            <p>"Until the lions have their own historians, the history of the hunt will always glorify the hunter."</p>
+            <p class="epigraph-attribution">— Chinua Achebe, citing a proverb.<sup class="note-ref"><a href="#note-1" id="ref-1" aria-label="Note 1">1</a></sup></p>
+          </blockquote>
+
+          <p>In 1961, as Kenya moved toward independence, British officials burned or dumped colonial records under Operation Legacy so that the worst of British rule would never be told. The files that survived stayed hidden for fifty years, until five elderly Kenyans sued the British government over the torture they suffered in colonial detention camps.<sup class="note-ref"><a href="#note-2" id="ref-2" aria-label="Note 2">2</a></sup></p>
+
+          <p>Kenya is not unique; in the Congo and in Namibia, similar things have occurred.</p>
+
+          <p>Namibia was under German colonial rule from 1884 to 1915.<sup class="note-ref"><a href="#note-3" id="ref-3" aria-label="Note 3">3</a></sup> Germany took a century to recognize its 1904–1908 genocide of the Herero and Nama.<sup class="note-ref"><a href="#note-4" id="ref-4" aria-label="Note 4">4</a></sup> In the Congo, Leopold II's regime forced rubber quotas upon the Congolese people, took hostages, and mutilated people, and in addition, violence, starvation, and disease killed millions, possibly as many as 10 million people. (The toll is disputed partly because accurate records were never kept.)<sup class="note-ref"><a href="#note-5" id="ref-5" aria-label="Note 5">5</a></sup></p>
+
+          <p>This essay examines records, trials, and recognition across three colonial cases, rather than comparing suffering between the Holocaust and colonialism. Because the colonizers were both the perpetrators and the keepers of the record, they decided which history survived, and accountability arrived only when others gained the power to tell it.</p>
+
+          <p>Historians such as Caroline Elkins and David Anderson have shown how colonial archives were destroyed, hidden, and selectively preserved to protect the empire's reputation.<sup class="note-ref"><a href="#note-6" id="ref-6" aria-label="Note 6">6</a></sup></p>
+
+          <p>One important debate is between Jürgen Zimmerer, a German historian of colonialism and genocide at the University of Hamburg, and Birthe Kundrus, who is also a German historian. Their debate is about whether German colonial violence in Africa is connected to the Holocaust. Zimmerer argues that a line of continuity runs from Windhoek to Auschwitz.<sup class="note-ref"><a href="#note-7" id="ref-7" aria-label="Note 7">7</a></sup> Benjamin Madley supports this statement, saying that the idea of camps was first tested in German South West Africa and that the Nazis took inspiration from Germany's occupation of Namibia.<sup class="note-ref"><a href="#note-8" id="ref-8" aria-label="Note 8">8</a></sup> Zimmerer also points out how forcefully other scholars have rejected, or refused even to consider, any link between colonialism and Nazism.<sup class="note-ref"><a href="#note-9" id="ref-9" aria-label="Note 9">9</a></sup></p>
+
+          <p>Birthe Kundrus criticizes and disagrees with this belief about the link between colonialism and Nazism, arguing that similarities don't prove a direct path and that framing it like this can do harm. She states that the parallels do not "necessarily reflect continuity through direct and conscious modeling of policies or generation of long-term specific effects."<sup class="note-ref"><a href="#note-10" id="ref-10" aria-label="Note 10">10</a></sup> This raises a question: since Germany was not the only colonial power to perpetrate violence within its colonies, and Belgium and Britain both colonized, why did neither of them turn to a holocaust later? She believes that linking them reduces the violence of the colonial period to a mere precursor of the violence of National Socialism, when it is much more than that. (It is important to note that Zimmerer rejects the charge that linking colonialism and Nazism relativizes the Holocaust.)<sup class="note-ref"><a href="#note-11" id="ref-11" aria-label="Note 11">11</a></sup></p>
+
+          <p>A note on how the waits are measured. For the Holocaust, this project counts to the opening of the first trial at Nuremberg in November 1945. For the three colonial cases, it counts to the first formal acknowledgment by the government responsible. These are not the same kind of event, and the difference is part of the argument. Nuremberg was run by the Allies, who had defeated Germany and seized its records. No outside power ever held the colonial records or put the colonizers on trial, so the only answer left was the colonizer's own acknowledgment. Measured the same way, the gap narrows but does not close: West German Chancellor Konrad Adenauer acknowledged in 1951, six years after the war, that "unspeakable crimes" had been committed "in the name of the German people," while Germany's first apology to the Herero and Nama, by Development Minister Heidemarie Wieczorek-Zeul in 2004, came 96 years after the genocide ended.<sup class="note-ref"><a href="#note-12" id="ref-12" aria-label="Note 12">12</a></sup></p>
+
+          <details class="endnotes">
+            <summary><span class="endnotes-label">View Introduction essay footnotes</span> <span class="endnotes-count">12</span></summary>
+            <ol>
+              <li id="note-1">Chinua Achebe, "The Art of Fiction No. 139," interview by Jerome Brooks, <em>Paris Review</em>, no. 133 (Winter 1994). <a href="#ref-1" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-2">Ian Cobain, Owen Bowcott, and Richard Norton-Taylor, "Britain Destroyed Records of Colonial Crimes," <em>Guardian</em>, April 18, 2012; <em>Mutua and Others v. Foreign and Commonwealth Office</em> [2011] EWHC 1913 (QB) (July 21, 2011). <a href="#ref-2" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-3">"German South West Africa," <em>Encyclopaedia Britannica</em>, accessed December 2026; National Army Museum, "South-West African Campaign", accessed December 2026. <a href="#ref-3" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-4">"Germany Officially Recognizes It Committed Genocide in Present-Day Namibia," NPR, May 28, 2021. <a href="#ref-4" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-5">Adam Hochschild, <em>King Leopold's Ghost: A Story of Greed, Terror, and Heroism in Colonial Africa</em> (Boston: Houghton Mifflin, 1998). <a href="#ref-5" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-6">Caroline Elkins, <em>Imperial Reckoning: The Untold Story of Britain's Gulag in Kenya</em> (New York: Henry Holt, 2005); David Anderson, <em>Histories of the Hanged: The Dirty War in Kenya and the End of Empire</em> (New York: W. W. Norton, 2005). <a href="#ref-6" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-7">Jürgen Zimmerer, <em>From Windhoek to Auschwitz? Reflections on the Relationship between Colonialism and National Socialism</em> (Berlin: De Gruyter, 2024), <a href="https://doi.org/10.1515/9783110754513">https://doi.org/10.1515/9783110754513</a>. <a href="#ref-7" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-8">Benjamin Madley, "From Africa to Auschwitz: How German South West Africa Incubated Ideas and Methods Adopted and Developed by the Nazis in Eastern Europe," <em>European History Quarterly</em> 35, no. 3 (2005): 429–64. <a href="#ref-8" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-9">Zimmerer, <em>From Windhoek to Auschwitz?</em> (2024), introduction, <a href="https://doi.org/10.1515/9783110754513-001">https://doi.org/10.1515/9783110754513-001</a>. <a href="#ref-9" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-10">Birthe Kundrus, "From the Herero to the Holocaust? Some Remarks on the Current Debate," <em>Afrika Spectrum</em> 40, no. 2 (2005): 299–308. <a href="#ref-10" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-11">Zimmerer, <em>From Windhoek to Auschwitz?</em> (2024), introduction. <a href="#ref-11" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-12">Konrad Adenauer, statement to the Bundestag, September 27, 1951, in <em>German History in Documents and Images</em>, German Historical Institute; "Germany Recognizes Colonial Killings in Namibia as Genocide," <em>PBS NewsHour</em>, May 28, 2021. <a href="#ref-12" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+            </ol>
+          </details>
+        </div>
+      </article>
+
+      <article class="essay-section" id="essay-congo" aria-labelledby="essay-congo-h">
+        <h3 id="essay-congo-h">Congo</h3>
+        <div class="essay-body">
+          <blockquote class="epigraph">
+            <p>"What redeems it is the idea only. An idea at the back of it; not a sentimental pretence but an idea; and an unselfish belief in the idea—something you can set up, and bow down before, and offer a sacrifice to…"</p>
+            <p class="epigraph-attribution">— Joseph Conrad, <em>Heart of Darkness</em> (1899), written after he traveled up the Congo River in 1890.<sup class="note-ref"><a href="#note-c1" id="ref-c1" aria-label="Note 1">1</a></sup></p>
+          </blockquote>
+
+          <p>In the late 19th century, the Scramble for Africa, also known as the Partition of Africa, took place. It was the invasion and colonization of the African continent by European powers. The motivation was the demand for raw materials, rivalry among empires, and new technologies, such as steamships, railways, and machine guns. European control in Africa jumped from around 10% in 1870 to around 90% in 1914.<sup class="note-ref"><a href="#note-c2" id="ref-c2" aria-label="Note 2">2</a></sup></p>
+
+          <p>From 1884 to 1885, the Berlin Conference took place. It was hosted in Berlin by German Chancellor Otto von Bismarck. Fourteen countries attended this conference, mostly European powers, plus the United States and the Ottoman Empire. Their primary objective was to set ground rules for claiming and seizing African land without sparking war among themselves. Not a single African leader or ruler was invited to the meetings that ended up carving up their continent, and the borders that followed split apart linguistic and ethnic communities.<sup class="note-ref"><a href="#note-c3" id="ref-c3" aria-label="Note 3">3</a></sup></p>
+
+          <p>The Holocaust led to rapid trials because Allied forces seized Germany's records after its defeat. That was not possible in the Congo. This essay argues that the Congo waited more than a century for acknowledgment because King Leopold II, and then the Belgian state, stayed in power and burned or hid the archives. Control over the primary sources let them filter history and delay justice.</p>
+
+          <p>In 1945–1946, the Nuremberg Trials took place. These were 13 trials: the International Military Tribunal, run jointly by the four Allied powers, and 12 later trials held by U.S. military tribunals. They were used to prosecute surviving Nazi leaders for war crimes, crimes against peace, and crimes against humanity. Prosecution moved at a historically swift speed, opening just over six months after Germany's surrender and delivering verdicts in the main international trial in under a year.<sup class="note-ref"><a href="#note-c4" id="ref-c4" aria-label="Note 4">4</a></sup> Part of the reason the prosecution moved so fast is that Nazi officials documented orders, plans, and death counts in official files, often leaving their own signatures.<sup class="note-ref"><a href="#note-c5" id="ref-c5" aria-label="Note 5">5</a></sup> This clearly highlights how important documentation is in viewing history and in the processes of law and consequences for these kinds of atrocities.</p>
+
+          <p>In 1885, following the Berlin Conference, King Leopold II of Belgium claimed the Congo as his personal property, launching a brutal forced labor regime. At the Berlin Conference, Leopold presented his project as a philanthropic, anti-slavery mission (through the International Association of the Congo) to bring "civilization" and free trade to Central Africa, and specifically the Congo.<sup class="note-ref"><a href="#note-c6" id="ref-c6" aria-label="Note 6">6</a></sup> In the 1890s, the invention of pneumatic bicycle and automobile tires significantly increased the demand for wild rubber. Leopold divided the Congo into state-controlled zones and private concession companies to extract maximum rubber at a minimal cost.<sup class="note-ref"><a href="#note-c7" id="ref-c7" aria-label="Note 7">7</a></sup> Roughly 19,000 African soldiers commanded by white European officers enforced strict, impossible rubber quotas on the Congolese people; they did this through terror and extreme violence. Soldiers held Congolese women and children hostage in fenced stockades until the men returned from the forests with enough rubber. The officers assigned the soldiers the task of murdering people who were "rebels" or were refusing to work. Officers made soldiers account for every bullet they used by bringing back the severed hand of each person they had killed. When soldiers missed shots or used bullets to hunt for food, they made up the count by cutting the hands off living people, often women and children, and leaving them alive.<sup class="note-ref"><a href="#note-c8" id="ref-c8" aria-label="Note 8">8</a></sup></p>
+
+          <p>No one knows exactly how many people died. Hochschild, drawing on demographers' work, estimates that the population of the Congo fell by as many as 10 million people, about half, during Leopold's rule and its immediate aftermath, through murder, starvation, exhaustion, disease, and plummeting birth rates. Other estimates are much lower, and because no census was taken, none of them can be certain.<sup class="note-ref"><a href="#note-c9" id="ref-c9" aria-label="Note 9">9</a></sup></p>
+
+          <p>In 1908, when international pressure forced Leopold II to hand the Congo over to the Belgian government, he ordered the state archives of the Congo Free State to be burned in Brussels furnaces for eight consecutive days so outsiders would never see his records. As he reportedly told an aide, "I will give them my Congo, but they have no right to know what I did there."<sup class="note-ref"><a href="#note-c10" id="ref-c10" aria-label="Note 10">10</a></sup> In contrast to defeated Nazi Germany, Belgium stayed in power in the Belgian Congo until June 30, 1960, and locked away the surviving records, burying hundreds of Congolese eyewitness testimonies collected by Leopold's own 1904–1905 Commission of Inquiry inside Belgian ministry archives until the 1980s.<sup class="note-ref"><a href="#note-c11" id="ref-c11" aria-label="Note 11">11</a></sup></p>
+
+          <p>King Leopold II's Congo Free State ended in 1908, yet it took 112 years after the Free State ended, and 60 years after Congolese independence, for the Belgian monarchy to formally acknowledge the violence. On the 60th anniversary of Congolese independence, amid the global Black Lives Matter protests and the removal of King Leopold II statues in Belgium, King Philippe, a direct descendant of Leopold II's brother, sent an official letter to DRC President Félix Tshisekedi expressing his "deepest regrets."<sup class="note-ref"><a href="#note-c12" id="ref-c12" aria-label="Note 12">12</a></sup> Critics believed it fell short because all Belgium did was express regret; there has been no formal apology. A UN working group had already urged Belgium in 2019 to apologize, and a formal state apology is legally and diplomatically stronger than "regret" because it could open the door to legal liability. Belgium has offered no financial reparations to Congolese descendants.<sup class="note-ref"><a href="#note-c13" id="ref-c13" aria-label="Note 13">13</a></sup> Around 120,000 cultural objects, most of them Congolese, are still housed in Belgium's Royal Museum for Central Africa in Tervuren, and hundreds of Congolese human remains are still held in Belgian institutions, with legal frameworks that are returning them slowly.<sup class="note-ref"><a href="#note-c14" id="ref-c14" aria-label="Note 14">14</a></sup></p>
+
+          <p>This shows us that the difference between Nuremberg and colonial justice was not that one was more tragic than the other; it was who had their hands on the evidence. At Nuremberg, prosecutors had the Nazis' own files, but in the Congo, Leopold's furnaces meant that the files were mostly burned. Even today, the choice of the word "regret" over "apology" shows that Belgium was willing to admit it made mistakes but not to take accountability for its actions. Until the objects are returned to the Congo, the acknowledgment remains unfinished.</p>
+
+          <details class="endnotes">
+            <summary><span class="endnotes-label">View Congo essay footnotes</span> <span class="endnotes-count">14</span></summary>
+            <ol>
+              <li id="note-c1">Joseph Conrad, <em>Heart of Darkness</em> (1899; London: Penguin Classics, 2007), part 1; Hochschild, <em>King Leopold's Ghost</em> (1998). <a href="#ref-c1" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c2">"Scramble for Africa," <em>Encyclopaedia Britannica</em>, accessed December 2026; Thomas Pakenham, <em>The Scramble for Africa</em> (New York: Random House, 1991). <a href="#ref-c2" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c3">"Berlin West Africa Conference," <em>Encyclopaedia Britannica</em>, accessed December 2026; Pakenham, <em>The Scramble for Africa</em> (1991). <a href="#ref-c3" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c4">"International Military Tribunal at Nuremberg," <em>Holocaust Encyclopedia</em>, United States Holocaust Memorial Museum, accessed December 2026; "Subsequent Nuremberg Proceedings," <em>Holocaust Encyclopedia</em>, United States Holocaust Memorial Museum, accessed December 2026. <a href="#ref-c4" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c5">Robert H. Jackson, opening statement before the International Military Tribunal, Nuremberg, November 21, 1945. <a href="#ref-c5" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c6">Adam Hochschild, <em>King Leopold's Ghost: A Story of Greed, Terror, and Heroism in Colonial Africa</em> (Boston: Houghton Mifflin, 1998). <a href="#ref-c6" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c7">Hochschild, <em>King Leopold's Ghost</em> (1998). <a href="#ref-c7" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c8">Hochschild, <em>King Leopold's Ghost</em> (1998); Roger Casement, report to the British Foreign Office on the Upper Congo, December 1903, published as Parliamentary Paper Cd. 1933 (London: HMSO, 1904). <a href="#ref-c8" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c9">Hochschild, <em>King Leopold's Ghost</em> (1998). Because no census was taken, the death toll is an estimate, and historians disagree about it. <a href="#ref-c9" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c10">Hochschild, <em>King Leopold's Ghost</em> (1998), citing the recollections of Leopold's aide Gustave Stinglhamber. <a href="#ref-c10" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c11">Hochschild, <em>King Leopold's Ghost</em> (1998), chapter "The Great Forgetting," on the Belgian diplomat and historian Jules Marchal, who found the commission's testimonies in the archives in the 1980s. <a href="#ref-c11" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c12">"Belgium's King Philippe Regrets Colonial Past in DR Congo," BBC News, June 30, 2020. <a href="#ref-c12" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c13">Working Group of Experts on People of African Descent, <em>Report on Its Visit to Belgium</em>, UN Doc. A/HRC/42/59/Add.1 (2019); "Belgium Begins to Confront Its Brutal Colonial Past in Congo," Council on Foreign Relations, n.d., accessed December 2026; "Once the Blood on Our Hands Dries: Royal Apologies for the Belgian Colonization of Congo," <em>Harvard International Review</em>, n.d., accessed December 2026. <a href="#ref-c13" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-c14">"Belgium Plans to Hand Back Colonial Loot to DR Congo," <em>The Art Newspaper</em>, December 24, 2021; Belgian law of July 3, 2022, on the restitution of objects from the colonial past (human remains excluded); "Congo Wants Its Human Remains Back: What Will It Take for Belgium to Return Them?," <em>Brussels Times</em>, n.d., accessed December 2026. <a href="#ref-c14" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+            </ol>
+          </details>
+        </div>
+      </article>
+
+      <article class="essay-section" id="essay-kenya" aria-labelledby="essay-kenya-h">
+        <h3 id="essay-kenya-h">Kenya</h3>
+        <div class="essay-body">
+          <blockquote class="epigraph">
+            <p>"My only crime is that I am a Kenyan revolutionary who led a liberation army... My blood will water the tree of independence."</p>
+            <p class="epigraph-attribution">— Attributed to Field Marshal Dedan Kimathi, leader of the Kenya Land and Freedom Army (Mau Mau), shortly before his execution in February 1957. Accounts of his last words vary.<sup class="note-ref"><a href="#note-k1" id="ref-k1" aria-label="Note 1">1</a></sup></p>
+          </blockquote>
+
+          <p>In 1895, Britain took control of Kenya. British rule pushed Indigenous Kenyans off fertile land, restricted their movement, and relied on the forced labor of Indigenous Kenyans. This was done through the East Africa Protectorate (which later became the Kenya Colony in 1920).<sup class="note-ref"><a href="#note-k2" id="ref-k2" aria-label="Note 2">2</a></sup> Later, Britain passed the Crown Lands Ordinances (1902 and 1915), which declared all "unoccupied land" to belong to the British Crown. Communities were stripped of their ancestral land and their land rights, and they were forced into overcrowded, less fertile "native reserves." During this same time, millions of acres of Kenya's richest agricultural land (known as the White Highlands) were reserved exclusively for white European settlers.<sup class="note-ref"><a href="#note-k3" id="ref-k3" aria-label="Note 3">3</a></sup></p>
+
+          <p>In 1961, when Kenya was under British rule, British officials in Kenya received an instruction under Operation Legacy to destroy or secretly remove the colonial records before Kenya became its own independent country. Britain wished to destroy the records that might have embarrassed the British government, compromised intelligence sources, or been used unethically by ministers in a succeeding independent government.<sup class="note-ref"><a href="#note-k4" id="ref-k4" aria-label="Note 4">4</a></sup> Files were burned, or packed into weighted crates and dumped in deep water far off the coast. (Because officials were allowed to choose either method and did not record everything they destroyed, no one knows exactly how much was lost.)<sup class="note-ref"><a href="#note-k5" id="ref-k5" aria-label="Note 5">5</a></sup> These British leaders were not only in the position to decide how history would be told, but they also made the executive decision to hide history and to choose what part of history would be told to the world.</p>
+
+          <p>British officials meant to filter that history out. Yet not all of the records disappeared. In 2011, during a lawsuit brought by Kenyan survivors, the British government was forced to admit that it had secretly kept about 1,500 files from colonial Kenya at Hanslope Park, part of 8,800 files from 37 former colonies. The Kenya files were moved to The National Archives and released to the public in 2012.<sup class="note-ref"><a href="#note-k6" id="ref-k6" aria-label="Note 6">6</a></sup></p>
+
+          <p>These documents were brought to the attention of the public because five elderly Kenyans, Ndiku Mutwiwa Mutua, Paulo Muoka Nzili, Wambugu Wa Nyingi, Jane Muthoni Mara, and Susan Ciong'ombe Ngondi, sued the Foreign and Commonwealth Office (FCO) for the severe torture they suffered in British detention camps during the 1950s Mau Mau uprising. (The Mau Mau uprising, also known as the Mau Mau rebellion or the Kenya Emergency, was an armed rebellion, fought mainly by Kikuyu, Embu, and Meru fighters, against British colonial rule and against African loyalists.) By the time the High Court ruled in October 2012 that the case could go to trial, Susan Ngondi had died and Ndiku Mutua's claim had been withdrawn, leaving three claimants.<sup class="note-ref"><a href="#note-k7" id="ref-k7" aria-label="Note 7">7</a></sup> The hidden files were released to the public and proved that British officials were aware of the abuse that Kenyans faced.<sup class="note-ref"><a href="#note-k8" id="ref-k8" aria-label="Note 8">8</a></sup> In June 2013, the United Kingdom settled for £19.9 million. This covered 5,228 claimants, and the UK issued an official statement of regret. However, the UK still denied legal liability for what the colonial government had done.<sup class="note-ref"><a href="#note-k9" id="ref-k9" aria-label="Note 9">9</a></sup></p>
+
+          <details class="endnotes">
+            <summary><span class="endnotes-label">View Kenya essay footnotes</span> <span class="endnotes-count">9</span></summary>
+            <ol>
+              <li id="note-k1">Amos Kareithi, "Dedan Kimathi's Last Words," <em>The Standard</em> (Nairobi), n.d., accessed December 2026; "This Man Dedan Kimathi," <em>The Star</em> (Nairobi), May 5, 2023. <a href="#ref-k1" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-k2">"Kenya: Colonial Kenya," <em>Encyclopaedia Britannica</em>, accessed December 2026. <a href="#ref-k2" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-k3">Caroline Elkins, <em>Imperial Reckoning: The Untold Story of Britain's Gulag in Kenya</em> (New York: Henry Holt, 2005); <em>Report of the Kenya Land Commission</em> (London: HMSO, 1934). <a href="#ref-k3" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-k4">Colonial Office, "Disposal of Classified Records and Accountable Documents," 1961, FCO 141/6957, The National Archives, Kew; Ian Cobain, Owen Bowcott, and Richard Norton-Taylor, "Britain Destroyed Records of Colonial Crimes," <em>Guardian</em>, April 18, 2012. <a href="#ref-k4" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-k5">"Putting History on Trial," <em>Harvard Gazette</em>, February 2012; "Justice by Committee," <em>Harvard Gazette</em>, December 2012; Cobain, Bowcott, and Norton-Taylor, "Britain Destroyed Records" (2012). <a href="#ref-k5" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-k6">Anthony Cary, <em>Cary Report on Release of the Colonial Administration Files</em> (London: Foreign and Commonwealth Office, February 24, 2011); William Hague, written statement to Parliament on colonial documents, May 5, 2011; "First Batch of Colonial Administration Files Now Available at The National Archives," Foreign and Commonwealth Office, April 18, 2012. <a href="#ref-k6" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-k7"><em>Mutua and Others v. Foreign and Commonwealth Office</em> [2011] EWHC 1913 (QB) (July 21, 2011); <em>Mutua and Others v. Foreign and Commonwealth Office</em> [2012] EWHC 2678 (QB) (October 5, 2012). <a href="#ref-k7" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-k8">David M. Anderson, "Mau Mau in the High Court and the 'Lost' British Empire Archives: Colonial Conspiracies or Bureaucratic Bungle?," <em>Journal of Imperial and Commonwealth History</em> 39, no. 5 (2011): 699–716; Cobain, Bowcott, and Norton-Taylor, "Britain Destroyed Records" (2012). <a href="#ref-k8" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-k9">William Hague, "Statement to Parliament on Settlement of Mau Mau Claims," Foreign and Commonwealth Office, June 6, 2013. <a href="#ref-k9" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+            </ol>
+          </details>
+        </div>
+      </article>
+
+      <article class="essay-section" id="essay-namibia" aria-labelledby="essay-namibia-h">
+        <h3 id="essay-namibia-h">Namibia</h3>
+        <div class="essay-body">
+          <blockquote class="epigraph">
+            <p>"Let us die fighting rather than die as a result of maltreatment, imprisonment or some other form of calamity."</p>
+            <p class="epigraph-attribution">— Samuel Maharero, Paramount Chief of the Herero, in a letter to Nama Chief Hendrik Witbooi.<sup class="note-ref"><a href="#note-n1" id="ref-n1" aria-label="Note 1">1</a></sup></p>
+          </blockquote>
+
+          <p>When Germany colonized Namibia, Namibians faced systematic land theft, cattle confiscation, and brutal mistreatment by German settlers and authorities.<sup class="note-ref"><a href="#note-n2" id="ref-n2" aria-label="Note 2">2</a></sup></p>
+
+          <p>There was a group in Namibia called the Herero. Indignant at the oppression they faced from German authority, they decided to lead an uprising against the German authorities in 1904. Later that year, they were joined by the Nama people.<sup class="note-ref"><a href="#note-n3" id="ref-n3" aria-label="Note 3">3</a></sup></p>
+
+          <p>After Germany saw this uprising developing and spreading, German General Lothar von Trotha issued an explicit "extermination order" (<i lang="de">Vernichtungsbefehl</i>). As a result, the order drove the Herero people into the arid Omaheke desert to die of thirst and hunger.<sup class="note-ref"><a href="#note-n4" id="ref-n4" aria-label="Note 4">4</a></sup> Survivors and Namibian prisoners were forced into concentration camps made by the Germans. In these concentration camps, they were subjected to forced labor, starvation, and medical experiments.<sup class="note-ref"><a href="#note-n5" id="ref-n5" aria-label="Note 5">5</a></sup> Historians recognize this as the first genocide of the 20th century, and a 1985 United Nations (UN) report recognized it as genocide.<sup class="note-ref"><a href="#note-n6" id="ref-n6" aria-label="Note 6">6</a></sup> It killed roughly 65,000 Herero (around 80% of their population) and around 10,000 Nama (roughly 50% of their population).<sup class="note-ref"><a href="#note-n7" id="ref-n7" aria-label="Note 7">7</a></sup> German colonial administrators, anthropologists, and military doctors removed thousands of human remains (skulls and skeletons) and took them to Germany to try to prove racial theories.<sup class="note-ref"><a href="#note-n8" id="ref-n8" aria-label="Note 8">8</a></sup> Numerous records were also lost after Germany lost Namibian territory in World War I. Most military records went to Germany, where many were later destroyed, and South African officials destroyed many local district records.<sup class="note-ref"><a href="#note-n9" id="ref-n9" aria-label="Note 9">9</a></sup></p>
+
+          <p>The genocide was not forgotten for lack of records. In 1918, Britain published the Blue Book. The Blue Book was a report on the natives of South-West Africa and their treatment by Germany. It cited eyewitness testimonies, sworn statements, and German records documenting the mass killings, forced labor, and the exact concentration camps used against the Herero and Nama people. It provided extensive proof of the genocide that occurred in Namibia.<sup class="note-ref"><a href="#note-n10" id="ref-n10" aria-label="Note 10">10</a></sup></p>
+
+          <p>Later, in the mid-1920s, Britain's priorities had shifted away from anti-German sentiment toward rebuilding relations with Germany. In 1925, Britain and Germany signed the Locarno Treaties, and in 1926, Germany joined the League of Nations.<sup class="note-ref"><a href="#note-n11" id="ref-n11" aria-label="Note 11">11</a></sup> Also in 1926, the all-white Legislative Assembly of South-West Africa, backed by South Africa, passed a resolution for the book to be destroyed in order to promote reconciliation between German colonists and Afrikaner settlers. Britain cooperated by withdrawing copies from public libraries and government circulation, as it now wanted its wartime propaganda against Germany to fade. By 1935, the Legislative Assembly was told that all known copies of the Blue Book had been destroyed. A few copies survived, including in the National Archives of Namibia, which is why historians could reprint it in 2003.<sup class="note-ref"><a href="#note-n12" id="ref-n12" aria-label="Note 12">12</a></sup></p>
+
+          <p>In Namibia, the Herero and Nama lost almost all of their ancestral land. Indigenous Namibians (meaning people who were living in Namibia before the Germans colonized it) were banned from owning land or large livestock without the governor's permission.<sup class="note-ref"><a href="#note-n13" id="ref-n13" aria-label="Note 13">13</a></sup> Their skeletons and skulls were shipped to Europe for "scientific studies," and they were starved in their desert and locked into prison camps.</p>
+
+          <p>For most of the twentieth century, their story was pushed out of the official record.</p>
+
+          <p>After decades of pressure and negotiation, Germany finally formally recognized what it did in Namibia in 1904–1908 as a genocide in May 2021, more than a century later. Germany pledged €1.1 billion over a 30-year period for reconstruction and development aid.<sup class="note-ref"><a href="#note-n14" id="ref-n14" aria-label="Note 14">14</a></sup> However, many Herero and Nama descendants were not satisfied and rejected the deal. They highlighted how they were specifically left out of negotiations and how Germany avoided the legal term "reparations."<sup class="note-ref"><a href="#note-n15" id="ref-n15" aria-label="Note 15">15</a></sup></p>
+
+          <details class="endnotes">
+            <summary><span class="endnotes-label">View Namibia essay footnotes</span> <span class="endnotes-count">15</span></summary>
+            <ol>
+              <li id="note-n1">Horst Drechsler, <em>"Let Us Die Fighting": The Struggle of the Herero and Nama against German Imperialism (1884–1915)</em> (London: Zed Press, 1980); Klaus Dierks, <em>Chronology of Namibian History</em>, entry for 1904, accessed December 2026. <a href="#ref-n1" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n2">Drechsler, <em>"Let Us Die Fighting"</em> (1980); David Olusoga and Casper W. Erichsen, <em>The Kaiser's Holocaust: Germany's Forgotten Genocide and the Colonial Roots of Nazism</em> (London: Faber and Faber, 2010). <a href="#ref-n2" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n3">Drechsler, <em>"Let Us Die Fighting"</em> (1980). <a href="#ref-n3" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n4">Olusoga and Erichsen, <em>The Kaiser's Holocaust</em> (2010); "Germany Acknowledges Genocide in Namibia but Stops Short of Reparations," <em>Smithsonian Magazine</em>, May 2021. <a href="#ref-n4" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n5">Olusoga and Erichsen, <em>The Kaiser's Holocaust</em> (2010). <a href="#ref-n5" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n6">Benjamin Whitaker, <em>Revised and Updated Report on the Question of the Prevention and Punishment of the Crime of Genocide</em>, UN Doc. E/CN.4/Sub.2/1985/6 (July 2, 1985). <a href="#ref-n6" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n7">"Reconciliation without Reparation? The German-Namibian Joint Declaration on Our Colonial Past," Bonn Research Centre for Public International Law blog, April 2023; Whitaker, <em>Revised and Updated Report</em> (1985). <a href="#ref-n7" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n8">"Germany Recognises Colonial-Era Massacres in Namibia as Genocide," <em>Al Jazeera</em>, May 28, 2021. <a href="#ref-n8" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n9">National Archives of Namibia, "German Colonial Period 1884–1915", accessed December 2026. <a href="#ref-n9" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n10">Jeremy Silvester and Jan-Bart Gewald, eds., <em>Words Cannot Be Found: German Colonial Rule in Namibia: An Annotated Reprint of the 1918 Blue Book</em> (Leiden: Brill, 2003). <a href="#ref-n10" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n11">"Locarno Pact," <em>Encyclopaedia Britannica</em>, accessed December 2026; "League of Nations," <em>Encyclopaedia Britannica</em>, accessed December 2026. <a href="#ref-n11" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n12">Silvester and Gewald, <em>Words Cannot Be Found</em> (2003), introduction; Dierks, <em>Chronology of Namibian History</em>, entry for 1926, accessed December 2026; "Namibia's Blue Book of Record (Part One)," <em>Mail &amp; Guardian</em>, February 4, 2021; "The Blue Book," Canon Collins Educational &amp; Legal Assistance Trust, n.d., accessed December 2026; "'Stolen' Blue Book Was Just Misplaced," <em>The Namibian</em>, n.d., accessed December 2026. <a href="#ref-n12" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n13">"Vulnerable to Genocide," <em>The Namibian</em>, n.d., accessed December 2026; "German South-West Africa," <em>Dominion</em> (Wellington), October 12, 1907. <a href="#ref-n13" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n14">"Germany Officially Recognizes It Committed Genocide in Present-Day Namibia," NPR, May 28, 2021. <a href="#ref-n14" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-n15">"Germany Recognises Colonial-Era Massacres," <em>Al Jazeera</em>, May 28, 2021. <a href="#ref-n15" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+            </ol>
+          </details>
+        </div>
+      </article>
+
+      <article class="essay-section" id="essay-conclusion" aria-labelledby="essay-conclusion-h">
+        <h3 id="essay-conclusion-h">Conclusion</h3>
+        <div class="essay-body">
+          <blockquote class="epigraph">
+            <p>"History is the fruit of power, but power itself is never so transparent that its analysis becomes superfluous."</p>
+            <p class="epigraph-attribution">— Michel-Rolph Trouillot, Haitian historian, in <em>Silencing the Past</em> (1995).<sup class="note-ref"><a href="#note-z1" id="ref-z1" aria-label="Note 1">1</a></sup></p>
+          </blockquote>
+          <p>Over the course of these essays, I have examined records, trials, and recognition across three colonial cases, and noted the contrasts and correlations between these events and the Holocaust. Because the colonizers were both the perpetrators and the keepers of the record, they were the ones who decided which history survived, and accountability for their actions only arrived when others gained the power to tell it.</p>
+
+          <p>In the Congo, after the atrocities committed under Leopold II's regime, the records of what occurred were burned in Leopold II's furnaces for eight days, deliberately filtering the history of what occurred in the Congo. As Leopold reportedly said: "I will give them my Congo, but they have no right to know what I did there."<sup class="note-ref"><a href="#note-z2" id="ref-z2" aria-label="Note 2">2</a></sup> By filtering out this part of history, the awareness of what occurred was erased, and Belgium was given the power to control the narrative. This gave King Baudouin of Belgium the space and opportunity, on the Congo's Independence Day in 1960, to openly praise Leopold II, stating that independence was "...the outcome of the work conceived by the genius of King Leopold II, undertaken by him with tenacious courage, and continued with perseverance by Belgium."<sup class="note-ref"><a href="#note-z3" id="ref-z3" aria-label="Note 3">3</a></sup> This lie did not stand unchallenged: that same day, Congolese leaders such as Patrice Lumumba took the stand to unveil the truth.<sup class="note-ref"><a href="#note-z4" id="ref-z4" aria-label="Note 4">4</a></sup></p>
+
+          <p>In Kenya, Indigenous Kenyans were pushed off their fertile land and forced into overcrowded, less fertile reserves. When they rose up against British rule in the Mau Mau rebellion, they were placed into detention camps, where they were subjected to forced labor, beatings, torture, and fatal abuse. Before these truths could be unveiled, Britain attempted to destroy and hide its records under Operation Legacy before Kenya gained its independence in 1963. The files that survived stayed hidden until 2011.<sup class="note-ref"><a href="#note-z5" id="ref-z5" aria-label="Note 5">5</a></sup></p>
+
+          <p>In Namibia, Germany placed an extermination order upon the Native people of Namibia. (When I say Native, I mean people whose ancestors were living in Namibia before Germany's occupation.) Because of this extermination order, groups of Namibians were forced into the desert to die of starvation and thirst, and the survivors and Namibian prisoners were forced into concentration camps and subjected to "racial testing," forced labor, and starvation. In 1918, Britain published the Blue Book, which documented the genocide that occurred in Namibia. However, in the mid-1920s, as Britain worked to strengthen its ties with Germany, the South African-backed assembly of South-West Africa voted to destroy the Blue Book, and Britain withdrew its own copies from circulation.<sup class="note-ref"><a href="#note-z6" id="ref-z6" aria-label="Note 6">6</a></sup></p>
+
+          <p>In contrast, after the Holocaust, the records of Nazi Germany were seized by the people who won, and the Nuremberg trials started within six months.<sup class="note-ref"><a href="#note-z7" id="ref-z7" aria-label="Note 7">7</a></sup> In these stories of colonization, it took 53 years for Britain and 112 years for Belgium simply to acknowledge what happened, and 113 years for Germany to formally recognize the genocide in Namibia. Even measured against Germany's own first acknowledgment of the Holocaust, which came six years after the war, the difference is decades, not months.<sup class="note-ref"><a href="#note-z8" id="ref-z8" aria-label="Note 8">8</a></sup> Six months, and a century.</p>
+
+          <p>Belgium said "regret," Britain said "regret" and denied liability, and Germany avoided the word "reparations." In each case, these countries acknowledged what had happened, but without taking full responsibility.</p>
+
+          <p>Coming back to the debate from the introduction about whether a line runs from Windhoek to Auschwitz, there is truth to both sides. Whether or not the Holocaust was a successor to colonial violence, there is a clear difference in what happened afterward. The Holocaust had its records seized and its trials within months, while Namibia, the Congo, and Kenya all had their records burned, hidden, or destroyed, and waited decades, in two cases more than a century. This supports both Zimmerer and Kundrus. It supports Kundrus in that colonial violence matters in its own right, not just as a step toward something else: the Congo and Kenya never led to a holocaust, but still had their history burned or hidden.<sup class="note-ref"><a href="#note-z9" id="ref-z9" aria-label="Note 9">9</a></sup> It supports Zimmerer because he wrote that scholars refused to consider any link between colonialism and Nazism.<sup class="note-ref"><a href="#note-z10" id="ref-z10" aria-label="Note 10">10</a></sup> I argue that this refusal is itself part of the pattern, because how these events are remembered depends on who controls the story, and what they do with the documentation of the events.</p>
+
+          <p>To come back to the quote from the beginning: "Until the lions have their own historians, the history of the hunt will always glorify the hunter."<sup class="note-ref"><a href="#note-z11" id="ref-z11" aria-label="Note 11">11</a></sup> If we look at who forced the record open, it was elderly Kenyans in a British court, Herero and Nama descendants pushing Germany, and Congolese and Black Lives Matter protesters pushing Belgium. While colonial powers burned documents in the Congo, hid them in Kenya, and erased them in Namibia, these people did the exact opposite, by preserving, exposing, and restoring the true historical record.</p>
+
+          <details class="endnotes">
+            <summary><span class="endnotes-label">View Conclusion footnotes</span> <span class="endnotes-count">11</span></summary>
+            <ol>
+              <li id="note-z1">Michel-Rolph Trouillot, <em>Silencing the Past: Power and the Production of History</em> (Boston: Beacon Press, 1995). <a href="#ref-z1" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z2">Hochschild, <em>King Leopold's Ghost</em> (1998), citing the recollections of Leopold's aide Gustave Stinglhamber. <a href="#ref-z2" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z3">King Baudouin, speech at the Independence Day ceremony, Léopoldville, June 30, 1960. <a href="#ref-z3" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z4">Patrice Lumumba, speech at the Independence Day ceremony, Léopoldville, June 30, 1960. <a href="#ref-z4" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z5">Elkins, <em>Imperial Reckoning</em> (2005); Anthony Cary, <em>Cary Report on Release of the Colonial Administration Files</em> (London: Foreign and Commonwealth Office, February 24, 2011). <a href="#ref-z5" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z6">Silvester and Gewald, <em>Words Cannot Be Found</em> (2003), introduction; Dierks, <em>Chronology of Namibian History</em>, entry for 1926, accessed December 2026. <a href="#ref-z6" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z7">"International Military Tribunal at Nuremberg," <em>Holocaust Encyclopedia</em>, United States Holocaust Memorial Museum, accessed December 2026. <a href="#ref-z7" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z8">William Hague, "Statement to Parliament on Settlement of Mau Mau Claims," Foreign and Commonwealth Office, June 6, 2013; "Belgium's King Philippe Regrets Colonial Past in DR Congo," BBC News, June 30, 2020; "Germany Officially Recognizes It Committed Genocide in Present-Day Namibia," NPR, May 28, 2021. <a href="#ref-z8" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z9">Kundrus, "From the Herero to the Holocaust?" (2005). <a href="#ref-z9" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z10">Zimmerer, <em>From Windhoek to Auschwitz?</em> (2024), introduction. <a href="#ref-z10" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+              <li id="note-z11">Achebe, "The Art of Fiction No. 139" (1994). <a href="#ref-z11" class="note-back" aria-label="Back to text">&#x21A9;&#xFE0E;</a></li>
+            </ol>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. Sources (generated from data/cases.json) -->
+    <section id="sources" class="wrap section" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">Sources</h2>
+      <p class="hint">Every source URL in the data file, grouped by case.</p>
+      <div id="sources-list"></div>
+    </section>
+  </main>
+
+  <!-- Essay chooser (built by js/main.js) -->
+  <div class="picker" id="essay-picker" role="dialog" aria-modal="true" aria-labelledby="picker-h" hidden></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>By Miles Wofford-Kao</p>
+      <p>Last updated: <time id="last-updated"></time></p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

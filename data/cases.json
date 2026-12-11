@@ -1,0 +1,480 @@
+{
+  "meta": {
+    "title": "Six Months and a Century",
+    "question": "Why did evidence of the Holocaust lead to trials within months, while colonial atrocities in Kenya, the Congo, and Namibia waited decades for acknowledgment, and how did control over records shape that difference?",
+    "framing": "This project compares how each atrocity was recorded, taken to court, and officially recognized. It does not rank which atrocity was worse."
+  },
+  "cases": [
+    {
+      "id": 180,
+      "modernName": "Democratic Republic of the Congo",
+      "historicalName": "Congo Free State",
+      "colonizer": "Belgium (King Leopold II personally, then the Belgian state)",
+      "years": "1885–1908 (Free State); 1908–1960 (Belgian Congo)",
+      "category": "documented",
+      "gapStart": 1908,
+      "gapEnd": 2020,
+      "events": [
+        {
+          "stage": "Atrocity",
+          "date": "1885–1908",
+          "text": "Forced rubber labor and violence under Leopold II's Congo Free State.",
+          "source": "https://www.britannica.com/place/Congo-Free-State",
+          "sourceTitle": "“Congo Free State,” Encyclopaedia Britannica, accessed December 2026"
+        },
+        {
+          "stage": "Documentation",
+          "date": "Feb 1904",
+          "text": "Casement Report laid before the British Parliament as a Command Paper.",
+          "source": "https://www.gutenberg.org/ebooks/50573",
+          "sourceTitle": "Roger Casement, Correspondence and Report from His Majesty’s Consul at Boma, Cd. 1933 (1904)"
+        },
+        {
+          "stage": "Documentation",
+          "date": "1904",
+          "text": "Congo Reform Association founded by E. D. Morel and Roger Casement.",
+          "source": "https://www.britannica.com/place/Congo-Free-State",
+          "sourceTitle": "“Congo Free State,” Encyclopaedia Britannica, accessed December 2026"
+        },
+        {
+          "stage": "Accountability",
+          "date": "1908",
+          "text": "Belgian state annexes the Congo Free State, ending Leopold's personal rule. No one was tried.",
+          "source": "https://web.viu.ca/davies/H479B.Imperialism.Nationalism/Br.report.Congo.atrocities.1904.htm",
+          "sourceTitle": "Report of the British Consul, Roger Casement, on the Administration of the Congo Free State (1904), course reader, Vancouver Island University"
+        },
+        {
+          "stage": "Suppression",
+          "date": "1908",
+          "text": "Leopold II has the Congo Free State archives burned in Brussels furnaces for eight days before handing the Congo to Belgium.",
+          "source": "https://search.worldcat.org/search?q=ti%3AKing+Leopold%27s+Ghost+au%3AHochschild",
+          "sourceTitle": "Adam Hochschild, King Leopold’s Ghost (Boston: Houghton Mifflin, 1998)"
+        },
+        {
+          "stage": "Suppression",
+          "date": "1985",
+          "text": "The original Casement Report, with the names and places removed in 1904 restored, is first published in full in Belgium by historians Jean-Luc Vellut and Daniel Vangroenweghe, 81 years later.",
+          "source": "https://breac.nd.edu/articles/the-three-lives-of-the-casement-report-its-impact-on-official-reactions-and-popular-opinion-in-belgium/",
+          "sourceTitle": "“The Three Lives of the Casement Report: Its Impact on Official Reactions and Popular Opinion in Belgium,” Breac, University of Notre Dame, n.d., accessed December 2026"
+        },
+        {
+          "stage": "Accountability",
+          "date": "June 30, 2020",
+          "text": "King Philippe expresses \"deepest regret\" in a letter to the DRC president, without a formal apology.",
+          "source": "https://www.npr.org/sections/live-updates-protests-for-racial-justice/2020/06/30/885178095/belgian-king-conveys-deepest-regrets-for-brutal-colonial-past-in-congo",
+          "sourceTitle": "“Belgian King Conveys ‘Deepest Regrets’ for Brutal Colonial Past in Congo,” NPR, June 30, 2020"
+        },
+        {
+          "stage": "Accountability",
+          "date": "July 2020",
+          "text": "Belgian parliament creates a commission on the colonial past.",
+          "source": "https://theconversation.com/belgium-is-reviewing-its-colonial-past-in-the-drc-its-a-sensitive-but-necessary-process-186512",
+          "sourceTitle": "“Belgium Is Reviewing Its Colonial Past in the DRC,” The Conversation, 2022"
+        },
+        {
+          "stage": "Accountability",
+          "date": "June 2022",
+          "text": "King Philippe reaffirms regret in Kinshasa; still no formal apology.",
+          "source": "https://www.aljazeera.com/news/2022/6/8/belgian-king-returns-mask-in-visit-to-dr-congo-alongside-pm",
+          "sourceTitle": "“Belgian King Returns Mask in Visit to DR Congo,” Al Jazeera, June 8, 2022"
+        },
+        {
+          "stage": "Accountability",
+          "date": "End of 2022",
+          "text": "Parliamentary commission ends unable to agree on an official apology.",
+          "source": "https://www.justiceinfo.net/en/114310-belgian-colonial-past-this-issue-will-come-back-and-demand-to-be-tackled.html",
+          "sourceTitle": "“Belgian Colonial Past: ‘This Issue Will Come Back and Demand to Be Tackled,’” JusticeInfo.net, n.d., accessed December 2026"
+        }
+      ],
+      "discrepancies": [
+        {
+          "item": "Annexation date",
+          "a": "August 1908",
+          "aSource": "https://web.viu.ca/davies/H479B.Imperialism.Nationalism/Br.report.Congo.atrocities.1904.htm",
+          "b": "September 1908 (parliament passes annexation treaty)",
+          "bSource": "https://www.britannica.com/place/Congo-Free-State"
+        },
+        {
+          "item": "Death toll",
+          "a": "~10 million, about half the population (Hochschild; the high end of estimates)",
+          "aSource": "https://search.worldcat.org/search?q=ti%3AKing+Leopold%27s+Ghost+au%3AHochschild",
+          "b": "5 million to 8 million (older estimates by Forbath and Gunther; no reliable census before the 1920s)",
+          "bSource": "https://www.hawaii.edu/powerkills/COMM.7.1.03.HTM"
+        }
+      ]
+    },
+    {
+      "id": 404,
+      "modernName": "Kenya",
+      "historicalName": "Kenya Colony",
+      "colonizer": "Britain",
+      "years": "Emergency 1952–1960",
+      "category": "destroyed",
+      "gapStart": 1960,
+      "gapEnd": 2013,
+      "events": [
+        {
+          "stage": "Atrocity",
+          "date": "1952–1960",
+          "text": "Detention, torture, and killings during the Mau Mau Emergency.",
+          "source": "https://www.dailymaverick.co.za/article/2023-12-11-kenya-at-60-britains-shameful-colonial-abuse-and-its-systematic-cover-up/",
+          "sourceTitle": "Aoife Duffy, “Kenya at 60: Britain’s Shameful Colonial Abuse and Its Systematic Cover-Up,” The Conversation, republished in Daily Maverick, December 11, 2023"
+        },
+        {
+          "stage": "Documentation",
+          "date": "1950s",
+          "text": "MPs including Fenner Brockway and Barbara Castle raise abuses in Parliament.",
+          "source": "https://parallelparliament.co.uk/mp/speaker/debate/2013-06-06/commons/commons-chamber/mau-mau-claims-settlement",
+          "sourceTitle": "“Mau Mau Claims (Settlement),” House of Commons debate, June 6, 2013"
+        },
+        {
+          "stage": "Suppression",
+          "date": "1950s–1960s",
+          "plotYear": 1961,
+          "text": "Operation Legacy: colonial files destroyed or secretly shipped to Britain before independence.",
+          "source": "https://www.leighday.co.uk/Blog/October-2020/Black-History-Month-the-Mau-Mau-case",
+          "sourceTitle": "“Black History Month: The Mau Mau Case,” Leigh Day (claimants’ solicitors), October 2020"
+        },
+        {
+          "stage": "Suppression",
+          "date": "1963–1994",
+          "text": "\"Migrated archives\" stored at Hayes repository, then moved to Hanslope Park in 1994.",
+          "source": "https://www.gov.uk/government/publications/cary-report-on-release-of-the-colonial-administration-files",
+          "sourceTitle": "Anthony Cary, Cary Report on Release of the Colonial Administration Files (FCO, February 24, 2011)"
+        },
+        {
+          "stage": "Accountability",
+          "date": "June 2009",
+          "text": "Mau Mau veterans' case begins in the High Court.",
+          "source": "https://www.leighday.co.uk/Blog/October-2020/Black-History-Month-the-Mau-Mau-case",
+          "sourceTitle": "“Black History Month: The Mau Mau Case,” Leigh Day (claimants’ solicitors), October 2020"
+        },
+        {
+          "stage": "Suppression",
+          "date": "2011",
+          "text": "Foreign Office forced to admit it holds the migrated archives — 8,800 files from 37 former colonies.",
+          "source": "https://mg.co.za/?p=135997",
+          "sourceTitle": "Mail & Guardian (Johannesburg), n.d., accessed December 2026"
+        },
+        {
+          "stage": "Accountability",
+          "date": "2012",
+          "text": "Migrated archives begin release to The National Archives.",
+          "source": "https://www.gov.uk/government/news/first-batch-of-colonial-administration-files-now-available-at-the-national-archives",
+          "sourceTitle": "“First Batch of Colonial Administration Files Now Available at The National Archives,” FCO, April 18, 2012"
+        },
+        {
+          "stage": "Accountability",
+          "date": "June 6, 2013",
+          "text": "UK announces £19.9m settlement for 5,228 claimants and expresses \"sincere regret,\" while denying legal liability.",
+          "source": "https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims",
+          "sourceTitle": "William Hague, “Statement to Parliament on Settlement of Mau Mau Claims,” FCO, June 6, 2013"
+        }
+      ],
+      "discrepancies": [
+        {
+          "item": "Period covered",
+          "a": "Emergency 1952–1960",
+          "aSource": "https://www.dailymaverick.co.za/article/2023-12-11-kenya-at-60-britains-shameful-colonial-abuse-and-its-systematic-cover-up/",
+          "b": "Settlement claims period 1952–1963",
+          "bSource": "https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims"
+        },
+        {
+          "item": "Kenya files at Hanslope",
+          "a": "About 1,500 Kenya files",
+          "aSource": "https://www.gov.uk/government/publications/cary-report-on-release-of-the-colonial-administration-files",
+          "b": "8,800 files total across 37 colonies",
+          "bSource": "https://mg.co.za/?p=135997"
+        }
+      ]
+    },
+    {
+      "id": 516,
+      "modernName": "Namibia",
+      "historicalName": "German South West Africa",
+      "colonizer": "Germany",
+      "years": "Genocide 1904–1908",
+      "category": "recognized",
+      "gapStart": 1908,
+      "gapEnd": 2021,
+      "events": [
+        {
+          "stage": "Atrocity",
+          "date": "1904–1908",
+          "text": "German forces crush the Herero and Nama uprising; killings, starvation in the desert, concentration camps.",
+          "source": "https://www.smithsonianmag.com/smart-news/germany-acknowledges-genocide-namibia-stops-short-reparations-180977886/",
+          "sourceTitle": "“Germany Acknowledges Genocide in Namibia but Stops Short of Reparations,” Smithsonian Magazine, May 2021"
+        },
+        {
+          "stage": "Documentation",
+          "date": "1918",
+          "text": "British \"Blue Book\" report on German treatment of the population (Report on the Natives of South-West Africa and their Treatment by Germany, Cd. 9146), presented to Parliament in August 1918.",
+          "source": "https://wellcomecollection.org/works/sxfn6baq",
+          "sourceTitle": "Report on the Natives of South-West Africa and Their Treatment by Germany, Cd. 9146 (1918), Wellcome Collection"
+        },
+        {
+          "stage": "Suppression",
+          "date": "July 29, 1926",
+          "text": "The South West Africa Legislative Assembly unanimously passes a resolution to destroy the 1918 Blue Book.",
+          "source": "https://klausdierks.com/Chronology/82.htm",
+          "sourceTitle": "Klaus Dierks, Chronology of Namibian History, entry for 1926, accessed December 2026"
+        },
+        {
+          "stage": "Accountability",
+          "date": "2004",
+          "text": "German Development Minister Wieczorek-Zeul offers Germany's first apology.",
+          "source": "https://www.pbs.org/newshour/amp/world/germany-recognizes-colonial-killings-in-namibia-as-genocide",
+          "sourceTitle": "“Germany Recognizes Colonial Killings in Namibia as Genocide,” PBS NewsHour, May 28, 2021"
+        },
+        {
+          "stage": "Accountability",
+          "date": "2015",
+          "text": "German foreign ministry spokesperson acknowledges genocide; government negotiations begin.",
+          "source": "https://mg.co.za/?p=430739",
+          "sourceTitle": "Mail & Guardian (Johannesburg), n.d., accessed December 2026"
+        },
+        {
+          "stage": "Accountability",
+          "date": "2018",
+          "text": "Germany returns skulls and remains used in colonial-era race experiments.",
+          "source": "https://www.aljazeera.com/news/2021/5/28/germany-recognises-colonial-era-massacres-in-namibia-as-genocide",
+          "sourceTitle": "“Germany Recognises Colonial-Era Massacres in Namibia as Genocide,” Al Jazeera, May 28, 2021"
+        },
+        {
+          "stage": "Accountability",
+          "date": "May 28, 2021",
+          "text": "Germany formally recognizes genocide and pledges €1.1bn in development aid — not called reparations.",
+          "source": "https://www.npr.org/2021/05/28/1001233776/Germany-officially-recognizes-it-committed-genocide-in-present-day-namibia",
+          "sourceTitle": "“Germany Officially Recognizes It Committed Genocide in Present-Day Namibia,” NPR, May 28, 2021"
+        },
+        {
+          "stage": "Accountability",
+          "date": "2021",
+          "text": "Herero and Nama leaders criticize the deal for excluding direct reparations.",
+          "source": "https://www.upi.com/Top_News/World-News/2021/05/28/germany-genocide-Africa-Namibia-apology/3141622200674/",
+          "sourceTitle": "UPI, May 28, 2021"
+        }
+      ],
+      "discrepancies": [
+        {
+          "item": "Death toll",
+          "a": "~65,000 Herero and ~10,000 Nama",
+          "aSource": "https://gpil.jura.uni-bonn.de/2023/04/reconciliation-without-reparation-the-german-namibian-joint-declaration-on-our-colonpast",
+          "b": "Up to 80,000 Herero and 20,000 Nama",
+          "bSource": "https://doi.org/10.1515/9783110754513"
+        },
+        {
+          "item": "First acknowledgment",
+          "a": "2015 (foreign ministry spokesperson)",
+          "aSource": "https://mg.co.za/?p=430739",
+          "b": "May 2021 (formal recognition)",
+          "bSource": "https://www.jurist.org/news/2021/05/germany-officially-recognizes-colonial-era-namibia-crimes-as-genocide/"
+        }
+      ]
+    }
+  ],
+  "gap": {
+    "title": "The Gap",
+    "subtitle": "Years from the end of the atrocities to the first formal acknowledgment by the responsible government",
+    "framing": "This compares how long accountability took — not the scale of suffering.",
+    "rows": [
+      {
+        "case": "Holocaust",
+        "startYear": 1933,
+        "endYear": 1945,
+        "ackYear": 1945,
+        "endLabel": "Germany surrenders, May 1945",
+        "ackLabel": "Nuremberg trial opens, Nov 20, 1945",
+        "gapText": "under 1 year",
+        "note": "Germany surrendered in May 1945, and the Nuremberg trial of top Nazi leaders opened on November 20, 1945. This bar ends at the first trial, run by the Allies. Measured the same way as the other cases, the first formal acknowledgment by a German government came in September 1951, six years after the war.",
+        "source": "https://encyclopedia.ushmm.org/content/en/article/international-military-tribunal-at-nuremberg",
+        "events": [
+          {
+            "stage": "Documentation",
+            "date": "Dec 17, 1942",
+            "text": "The Allies issue a joint declaration condemning the mass murder of European Jews.",
+            "source": "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1942-1945/allied-nations-issue-statement-on-mass-murder",
+            "sourceTitle": "“Allied Nations Issue Statement on Mass Murder,” Holocaust Encyclopedia, USHMM, accessed December 2026"
+          },
+          {
+            "stage": "Documentation",
+            "date": "1945",
+            "text": "Allied forces capture Nazi Germany's own records, which become evidence at Nuremberg.",
+            "source": "https://encyclopedia.ushmm.org/content/en/article/the-nuremberg-trials",
+            "sourceTitle": "“The Nuremberg Trials,” Holocaust Encyclopedia, USHMM, accessed December 2026"
+          },
+          {
+            "stage": "Accountability",
+            "date": "Nov 20, 1945",
+            "text": "The International Military Tribunal opens at Nuremberg, six months after Germany's surrender.",
+            "source": "https://encyclopedia.ushmm.org/content/en/article/international-military-tribunal-at-nuremberg",
+            "sourceTitle": "“International Military Tribunal at Nuremberg,” Holocaust Encyclopedia, USHMM, accessed December 2026"
+          },
+          {
+            "stage": "Accountability",
+            "date": "Sept 27, 1951",
+            "text": "Chancellor Adenauer tells the Bundestag that crimes were committed in the name of the German people.",
+            "source": "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/chancellor-konrad-adenauer-on-the-federal-republic-s-attitude-towards-the-jews-september-27-1951",
+            "sourceTitle": "Konrad Adenauer, statement to the Bundestag, September 27, 1951, German History in Documents and Images"
+          }
+        ],
+        "sourceTitle": "“International Military Tribunal at Nuremberg,” Holocaust Encyclopedia, USHMM, accessed December 2026"
+      },
+      {
+        "case": "Kenya",
+        "startYear": 1952,
+        "endYear": 1960,
+        "ackYear": 2013,
+        "endLabel": "Kenya Emergency ends, 1960",
+        "ackLabel": "UK statement of regret, June 6, 2013",
+        "gapText": "53 years",
+        "note": "The Kenya Emergency ended in 1960. On June 6, 2013, the UK paid 5,228 Kenyan claimants and expressed regret, but it denied legal liability.",
+        "source": "https://www.gov.uk/government/news/statement-to-parliament-on-settlement-of-mau-mau-claims",
+        "sourceTitle": "William Hague, “Statement to Parliament on Settlement of Mau Mau Claims,” FCO, June 6, 2013"
+      },
+      {
+        "case": "Congo",
+        "startYear": 1885,
+        "endYear": 1908,
+        "ackYear": 2020,
+        "endLabel": "Congo Free State ends, 1908",
+        "ackLabel": "King Philippe's letter of \"deepest regret,\" June 30, 2020",
+        "gapText": "112 years",
+        "note": "The Congo Free State ended in 1908. On June 30, 2020, King Philippe wrote a letter expressing his \"deepest regret,\" but he did not formally apologize.",
+        "source": "https://www.npr.org/sections/live-updates-protests-for-racial-justice/2020/06/30/885178095/belgian-king-conveys-deepest-regrets-for-brutal-colonial-past-in-congo",
+        "sourceTitle": "“Belgian King Conveys ‘Deepest Regrets’ for Brutal Colonial Past in Congo,” NPR, June 30, 2020"
+      },
+      {
+        "case": "Namibia",
+        "startYear": 1904,
+        "endYear": 1908,
+        "ackYear": 2021,
+        "endLabel": "Herero and Nama genocide ends, 1908",
+        "ackLabel": "Germany formally recognizes genocide, May 28, 2021",
+        "gapText": "113 years",
+        "note": "The Herero and Nama genocide ended in 1908. Germany formally recognized it on May 28, 2021, but Herero and Nama leaders criticized the deal for leaving out direct reparations. Germany's development minister had already apologized in 2004, 96 years after the genocide ended.",
+        "source": "https://www.npr.org/2021/05/28/1001233776/Germany-officially-recognizes-it-committed-genocide-in-present-day-namibia",
+        "sourceTitle": "“Germany Officially Recognizes It Committed Genocide in Present-Day Namibia,” NPR, May 28, 2021"
+      }
+    ]
+  },
+  "comparison": {
+    "rows": [
+      {
+        "label": "Who held the records"
+      },
+      {
+        "label": "First documented"
+      },
+      {
+        "label": "First trial or legal case"
+      },
+      {
+        "label": "First formal acknowledgment"
+      },
+      {
+        "label": "Years waited",
+        "note": "From the end of the atrocities to the first formal acknowledgment"
+      }
+    ],
+    "holocaust": [
+      {
+        "value": "The Allies",
+        "note": "Captured Nazi Germany's own files and used them as evidence"
+      },
+      {
+        "value": "Dec 17, 1942",
+        "note": "Allied joint declaration on the mass murder of European Jews"
+      },
+      {
+        "value": "Nov 20, 1945",
+        "note": "International Military Tribunal opens; 199 tried at Nuremberg, 161 convicted"
+      },
+      {
+        "value": "Sept 27, 1951",
+        "note": "Chancellor Adenauer to the Bundestag"
+      },
+      {
+        "value": "<1",
+        "note": "year to the first trial; 6 years to Adenauer's 1951 statement"
+      }
+    ],
+    "congo": [
+      {
+        "value": "Belgian state",
+        "note": "Free State archives burned in 1908; the Casement Report held by the British Foreign Office"
+      },
+      {
+        "value": "1904",
+        "note": "Casement Report laid before the British Parliament"
+      },
+      {
+        "value": "None",
+        "note": "No one was tried"
+      },
+      {
+        "value": "June 30, 2020",
+        "note": "King Philippe expresses “deepest regret”; no formal apology"
+      },
+      {
+        "value": "112",
+        "note": "years"
+      }
+    ],
+    "kenya": [
+      {
+        "value": "UK Foreign Office",
+        "note": "Colonial files destroyed or secretly moved to Britain, hidden until 2011"
+      },
+      {
+        "value": "1950s",
+        "note": "Abuses raised in Parliament by Fenner Brockway and Barbara Castle"
+      },
+      {
+        "value": "2009",
+        "note": "Mau Mau veterans' case begins in the High Court"
+      },
+      {
+        "value": "June 6, 2013",
+        "note": "£19.9m settlement and statement of regret; legal liability denied"
+      },
+      {
+        "value": "53",
+        "note": "years"
+      }
+    ],
+    "namibia": [
+      {
+        "value": "German state; Britain",
+        "note": "Britain published the Blue Book in 1918; the territory's assembly ordered it destroyed in 1926"
+      },
+      {
+        "value": "1918",
+        "note": "British Blue Book, Cd. 9146"
+      },
+      {
+        "value": "None"
+      },
+      {
+        "value": "May 28, 2021",
+        "note": "Genocide formally recognized, after a 2004 ministerial apology and a 2015 acknowledgment"
+      },
+      {
+        "value": "113",
+        "note": "years; 96 to the 2004 apology"
+      }
+    ],
+    "holocaustSource": "https://encyclopedia.ushmm.org/content/en/article/the-nuremberg-trials",
+    "holocaustSources": [
+      "https://encyclopedia.ushmm.org/content/en/timeline-event/holocaust/1942-1945/allied-nations-issue-statement-on-mass-murder",
+      "https://germanhistorydocs.org/en/occupation-and-the-emergence-of-two-states-1945-1961/chancellor-konrad-adenauer-on-the-federal-republic-s-attitude-towards-the-jews-september-27-1951"
+    ]
+  },
+  "sourceTitles": {
+    "https://doi.org/10.1515/9783110754513": "Jürgen Zimmerer, From Windhoek to Auschwitz? Reflections on the Relationship between Colonialism and National Socialism (Berlin: De Gruyter, 2024)",
+    "https://gpil.jura.uni-bonn.de/2023/04/reconciliation-without-reparation-the-german-namibian-joint-declaration-on-our-colonpast": "“Reconciliation without Reparation? The German-Namibian Joint Declaration on Our Colonial Past,” Bonn Research Centre for Public International Law blog, April 2023",
+    "https://www.hawaii.edu/powerkills/COMM.7.1.03.HTM": "Estimates of the Congo Free State death toll, originally posted to the H-Net list on the History and Theory of Genocide, November 2, 2001; reposted by R. J. Rummel, University of Hawaiʻi",
+    "https://www.jurist.org/news/2021/05/germany-officially-recognizes-colonial-era-namibia-crimes-as-genocide/": "“Germany Officially Recognizes Colonial-Era Namibia Crimes as Genocide,” JURIST, May 2021",
+    "https://www.dailymaverick.co.za/article/2023-12-11-kenya-at-60-britains-shameful-colonial-abuse-and-its-systematic-cover-up/": "Aoife Duffy, “Kenya at 60: Britain’s Shameful Colonial Abuse and Its Systematic Cover-Up,” The Conversation, republished in Daily Maverick, December 11, 2023"
+  }
+}
