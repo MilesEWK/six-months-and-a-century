@@ -396,13 +396,13 @@
   }
   // Every mark carries a paper-coloured halo so neighbours stay separable on a bar.
   function shapeSvg(kind, parent, cx, cy, s) {
-    if (kind === 'solid') return sv('circle', { class: 'mk-shape', cx: cx, cy: cy, r: s, fill: '#1F1B16', stroke: '#FBF8F1', 'stroke-width': 2 }, parent);
+    if (kind === 'solid') return sv('circle', { class: 'mk-shape', cx: cx, cy: cy, r: s, fill: '#111111', stroke: '#FFFFFF', 'stroke-width': 2 }, parent);
     if (kind === 'target') {
-      var o = sv('circle', { class: 'mk-shape', cx: cx, cy: cy, r: s, fill: '#FBF8F1', stroke: '#8C2D19', 'stroke-width': 2 }, parent);
+      var o = sv('circle', { class: 'mk-shape', cx: cx, cy: cy, r: s, fill: '#FFFFFF', stroke: '#8C2D19', 'stroke-width': 2 }, parent);
       sv('path', { class: 'mk-dot', d: 'M' + cx + ' ' + (cy - s) + 'A' + s + ' ' + s + ' 0 0 0 ' + cx + ' ' + (cy + s) + 'Z', fill: '#8C2D19' }, parent);
       return o;
     }
-    return sv('circle', { class: 'mk-shape', cx: cx, cy: cy, r: s, fill: '#FBF8F1', stroke: '#1F1B16', 'stroke-width': 2 }, parent);
+    return sv('circle', { class: 'mk-shape', cx: cx, cy: cy, r: s, fill: '#FFFFFF', stroke: '#111111', 'stroke-width': 2 }, parent);
   }
   function iconNode(kind) {
     var s = sv('svg', { viewBox: '0 0 16 16', class: 'lg-icon', 'aria-hidden': 'true' });
@@ -620,9 +620,18 @@
     function build() {
       var W = chart.clientWidth, H = chart.clientHeight;
       if (!W || !H) return;
-      var narrow = W < 600;
-      var L = narrow ? 4 : 168, R = narrow ? 8 : 112, T = 46, B = 8;
+      var narrow = W < 700;
+      var L = narrow ? 6 : 168, R = narrow ? 10 : 112, T = 46, B = 8;
       var laneH = (H - T - B) / lanes.length;
+      // Narrow: each lane is a label band (name, state, duration) over a plot band.
+      // Gridlines and the playhead run only through the plot bands, never through text.
+      var LABEL_H = 46;
+      var band = function (li) {
+        var top = T + laneH * li;
+        return narrow ? { y1: top + LABEL_H, y2: top + laneH - 4, top: top } : { y1: T - 6, y2: H - B, top: top };
+      };
+      var bands = lanes.map(function (_, li) { return band(li); });
+      var gridSpans = narrow ? bands : [{ y1: T - 6, y2: H - B }];
       var x = function (y) { return L + (y - X0) / (X1 - X0) * (W - L - R); };
       var crisp = function (v) { return Math.round(v) + 0.5; };
       var pxYear = (W - L - R) / (X1 - X0);
@@ -630,21 +639,23 @@
       chart.replaceChildren(svg);   // attached first so text can be measured
       var defs = sv('defs', null, svg);
       var pat = sv('pattern', { id: 'fig-years', patternUnits: 'userSpaceOnUse', x: x(X0), y: 0, width: pxYear, height: 10 }, defs);
-      sv('rect', { x: 0, y: 0, width: Math.max(0.8, Math.min(1.2, pxYear * 0.18)), height: 10, fill: 'rgba(251,248,241,0.42)' }, pat);
+      sv('rect', { x: 0, y: 0, width: Math.max(0.8, Math.min(1.2, pxYear * 0.18)), height: 10, fill: 'rgba(255,255,255,0.42)' }, pat);
 
       // Axis: hairline gridlines at decades, heavier at half-centuries
       var step = narrow ? 25 : 10;
       var axis = sv('g', { class: 'tick', 'aria-hidden': 'true' }, svg);
       for (var d = X0; d <= X1; d += step) {
-        sv('line', { x1: crisp(x(d)), x2: crisp(x(d)), y1: T - 6, y2: H - B, stroke: 'rgba(31,27,22,' + (d % 50 === 0 ? 0.18 : 0.08) + ')', 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, axis);
+        gridSpans.forEach(function (sp) {
+          sv('line', { x1: crisp(x(d)), x2: crisp(x(d)), y1: sp.y1, y2: sp.y2, stroke: d % 50 === 0 ? '#D4D4D4' : '#EDEDED', 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, axis);
+        });
         var tx = sv('text', { x: x(d), y: T - 12, 'text-anchor': d === X0 && narrow ? 'start' : d === X1 && narrow ? 'end' : 'middle' }, axis);
         tx.textContent = String(d);
       }
 
       var heads = sv('g', { 'aria-hidden': 'true' }, svg);
       if (narrow) {
-        var hn = sv('text', { class: 'col-head', x: W - 4, y: 12, 'text-anchor': 'end' }, heads); hn.textContent = 'Years until acknowledged';
-        var ya = sv('text', { class: 'col-head', x: 4, y: 12 }, heads); ya.textContent = 'Year';
+        var hn = sv('text', { class: 'col-head', x: W, y: 12, 'text-anchor': 'end' }, heads); hn.textContent = 'Years until acknowledged';
+        var ya = sv('text', { class: 'col-head', x: 0, y: 12 }, heads); ya.textContent = 'Case';
       } else {
         var h1 = sv('text', { class: 'col-head', x: W - R + 14, y: 12 }, heads); h1.textContent = 'Years until';
         var h2 = sv('text', { class: 'col-head', x: W - R + 14, y: 26 }, heads); h2.textContent = 'acknowledged';
@@ -652,29 +663,37 @@
         var ya2 = sv('text', { class: 'col-head', x: L - 26, y: T - 12, 'text-anchor': 'end' }, heads); ya2.textContent = 'Year';
       }
 
+      // Row rules: a 1px divider between cases, so the eye tracks from name to duration
+      var rows = sv('g', { class: 'row-rules', 'aria-hidden': 'true' }, svg);
+      for (var ri = 1; ri < lanes.length; ri++) {
+        var ry = crisp(T + laneH * ri);
+        sv('line', { x1: 0, x2: W, y1: ry, y2: ry, stroke: '#EFEFEF', 'stroke-width': 1, 'shape-rendering': 'crispEdges' }, rows);
+      }
+
       var cs = getComputedStyle(page);
       var parts = lanes.map(function (ln, li) {
-        var cy = T + laneH * li + laneH * (narrow ? 0.66 : 0.5);
+        var bd = bands[li];
+        var cy = narrow ? (bd.y1 + bd.y2) / 2 : T + laneH * li + laneH * 0.5;
         var g = sv('g', { class: 'lane' }, svg);
-        var col = cs.getPropertyValue('--c-' + ln.L.key).trim() || '#1F1B16';
+        var col = cs.getPropertyValue('--c-' + ln.L.key).trim() || '#111111';
         var tcol = cs.getPropertyValue('--t-' + ln.L.key).trim() || col;
         var began = typeof ln.r.startYear === 'number' ? 'Began ' + ln.r.startYear : '';
         var labels = sv('g', { 'aria-hidden': 'true' }, g);
         if (narrow) {
-          var nm = sv('text', { class: 'lane-name', x: 4, y: cy - 34 }, labels); nm.textContent = ln.r.case;
-          var sb = sv('text', { class: 'lane-sub', x: 4 + nm.getComputedTextLength() + 8, y: cy - 34 }, labels); sb.textContent = ln.L.sub;
-          if (began) { var bg = sv('text', { class: 'lane-began', x: 4, y: cy - 17 }, labels); bg.textContent = began; }
+          var nm = sv('text', { class: 'lane-name', x: 0, y: bd.top + 20 }, labels); nm.textContent = ln.r.case;
+          var sb = sv('text', { class: 'lane-sub', x: 0, y: bd.top + 37 }, labels); sb.textContent = ln.L.sub;
+          if (began) { var bg = sv('text', { class: 'lane-began', x: sb.getComputedTextLength() + 10, y: bd.top + 37 }, labels); bg.textContent = began; }
         } else {
           var nm2 = sv('text', { class: 'lane-name', x: 0, y: cy - 9 }, labels); nm2.textContent = ln.r.case;
           var sb2 = sv('text', { class: 'lane-sub', x: 0, y: cy + 8 }, labels); sb2.textContent = ln.L.sub;
           if (began) { var bg2 = sv('text', { class: 'lane-began', x: 0, y: cy + 24 }, labels); bg2.textContent = began; }
         }
-        sv('line', { x1: L, x2: W - R, y1: crisp(cy), y2: crisp(cy), stroke: 'rgba(31,27,22,0.2)', 'stroke-dasharray': '2 4', 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' }, g);
+        sv('line', { x1: L, x2: W - R, y1: crisp(cy), y2: crisp(cy), stroke: '#C8C8C8', 'stroke-dasharray': '2 4', 'shape-rendering': 'crispEdges', 'aria-hidden': 'true' }, g);
         var bh = narrow ? 14 : 20;
         var barLabel = ln.r.case + ': ' + (ln.r.gapText || UNKNOWN) + ', from ' + (ln.r.endLabel || ln.r.endYear) + ' to ' + (ln.r.ackLabel || ln.r.ackYear) + '.';
-        var bar = sv('rect', { class: 'bar', x: x(ln.end), y: cy - bh / 2, width: 0, height: bh, fill: col, tabindex: '0', role: 'button', 'aria-label': barLabel }, g);
-        var tex = sv('rect', { x: x(ln.end), y: cy - bh / 2, width: 0, height: bh, fill: 'url(#fig-years)', 'pointer-events': 'none' }, g);
-        var lab = sv('text', { class: 'gap-label', y: narrow ? cy - 34 : cy + 5, x: narrow ? W - 4 : W - R + 14, 'text-anchor': narrow ? 'end' : 'start', 'aria-hidden': 'true' }, g);
+        var bar = sv('rect', { class: 'bar', x: x(ln.end), y: cy - bh / 2, width: 0, height: bh, rx: 0, fill: col, 'shape-rendering': 'crispEdges', tabindex: '0', role: 'button', 'aria-label': barLabel }, g);
+        var tex = sv('rect', { x: x(ln.end), y: cy - bh / 2, width: 0, height: bh, rx: 0, fill: 'url(#fig-years)', 'pointer-events': 'none' }, g);
+        var lab = sv('text', { class: 'gap-label', y: narrow ? bd.top + 20 : cy + 5, x: narrow ? W : W - R + 14, 'text-anchor': narrow ? 'end' : 'start', 'aria-hidden': 'true' }, g);
         lab.style.fill = tcol;
         ln.cy = cy;
         wire(bar, { ln: ln });
@@ -683,7 +702,7 @@
         // bar (0, above, below, further above, ...). Each keeps its true x, and a hairline
         // leader ties an offset marker back to its date on the bar.
         var MIN = 14, SP = narrow ? 14 : 17;
-        var fan = narrow ? [0, 1, 2, -1, 3] : [0, -1, 1, -2, 2];
+        var fan = [0, -1, 1, -2, 2];
         var clusters = [], cur = null;
         ln.events.forEach(function (ev) {
           var mx = x(ev.y);
@@ -706,7 +725,8 @@
       });
 
       var ph = sv('g', { class: 'playhead', 'aria-hidden': 'true' }, svg);
-      var phl = sv('line', { y1: T - 4, y2: H - B }, ph);
+      // The playhead group is moved with a transform; narrow layouts draw one segment per plot band
+      var phl = sv('path', { d: (narrow ? bands : [{ y1: T - 4, y2: H - B }]).map(function (sp) { return 'M0 ' + sp.y1 + 'V' + sp.y2; }).join('') }, ph);
       svg.addEventListener('click', function (e) {
         if (!e.target.closest('.mk, .bar')) unpin();
       });
@@ -829,6 +849,7 @@
       var done = P >= last - 0.01;
       yearEl.textContent = isStatic ? '1900–2025' : String(Math.floor(P));
       range.value = String(P);
+      range.style.setProperty('--p', ((P - first) / ((last - first) || 1) * 100).toFixed(2) + '%');
       range.setAttribute('aria-valuetext', isStatic ? 'All years' : String(Math.floor(P)));
       var passed = -1;
       all.forEach(function (ev) {
@@ -843,11 +864,11 @@
           if (P >= ln.end) w = Math.max(w, 3);
           pt.bar.setAttribute('width', w); pt.tex.setAttribute('width', w);
           var arrived = P >= ln.ack, started = P >= ln.end, n = Math.floor(to - ln.end);
-          pt.lab.textContent = !started ? '' : arrived ? (ln.r.gapText || UNKNOWN) : (n < 1 ? 'months' : n + ' yrs');
+          pt.lab.textContent = !started ? '' : arrived ? (ln.r.gapText || UNKNOWN) : (n < 1 ? 'months' : n + (n === 1 ? ' yr' : ' yrs'));
           pt.lab.setAttribute('opacity', arrived ? 1 : 0.72);
         });
         var px = x(Math.min(P, X1));
-        built.phl.setAttribute('x1', px); built.phl.setAttribute('x2', px);
+        built.phl.setAttribute('transform', 'translate(' + px + ' 0)');
         built.ph.classList.toggle('is-off', isStatic || done);
       }
       // Caption: the pinned event, else the latest event passed

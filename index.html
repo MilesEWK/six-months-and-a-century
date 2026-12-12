@@ -9,10 +9,10 @@
   <link rel="icon" href="img/favicon-32.png?v=2" type="image/png" sizes="32x32">
   <link rel="icon" href="img/favicon-192.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=2">
-  <meta name="theme-color" content="#F8F8F6">
+  <meta name="theme-color" content="#FFFFFF">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -103,6 +103,12 @@
         <p class="fig-lede">Each bar runs from the end of an atrocity to the first formal acknowledgment by the government responsible. The markers show when records were made, when they were destroyed or hidden, and when the wrong was acknowledged.</p>
 
         <figure class="fig-card" id="fig-card">
+          <ul class="fig-legend" aria-label="Key">
+            <li><span class="lg-bar" aria-hidden="true"></span>Years waiting</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Record made</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="currentColor"/></svg>Record destroyed or hidden</li>
+            <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#8C2D19" stroke-width="2"/><path d="M8 2.5A5.5 5.5 0 0 0 8 13.5Z" fill="#8C2D19"/></svg>Trial or acknowledgment</li>
+          </ul>
           <div class="fig-top">
             <div class="fig-year-box">
               <p class="fig-year-label">Year</p>
@@ -126,12 +132,6 @@
             </div>
             <label class="fig-scrub"><span class="visually-hidden">Year on the timeline</span><input type="range" id="fig-range" step="0.01"></label>
             <button type="button" class="fig-ctl fig-ctl-text" id="fig-all" aria-pressed="false">Show all</button>
-            <ul class="fig-legend" aria-label="Key">
-              <li><span class="lg-bar" aria-hidden="true"></span>Years waiting</li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Record made</li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="currentColor"/></svg>Record destroyed or hidden</li>
-              <li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#8C2D19" stroke-width="2"/><path d="M8 2.5A5.5 5.5 0 0 0 8 13.5Z" fill="#8C2D19"/></svg>Trial or acknowledgment</li>
-            </ul>
           </div>
           <figcaption class="fig-foot">
             <p class="fig-cap"><span class="fig-cap-num">Figure 1.</span> Bars run from the end of each atrocity to the first formal acknowledgment by the government responsible (for the Holocaust, the opening of the first trial; see the note on measurement in the Introduction). Markers are placed at their recorded date; where several fall close together they are fanned above and below the bar, with a hairline to the true date. Events dated only by decade or range are not plotted, except Operation Legacy, placed at 1961. Hover over or select any marker or bar for its citation; use &larr; and &rarr; to step through events.</p>
